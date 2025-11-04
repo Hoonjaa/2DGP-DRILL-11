@@ -44,4 +44,4 @@ class Ball:
                     game_world.collision_pairs['ball:zombie'][0].remove(ball)
                     break
         elif group == 'ball:zombie':
-            print('COLLISION ball:zombie')
+            game_world.remove_object(self)
