@@ -23,6 +23,7 @@ def handle_events():
 
 def init():
     global boy
+    global balls
 
     grass = Grass()
     game_world.add_object(grass, 0)
@@ -30,10 +31,16 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
+    balls = [Ball(random.randint(100, 1600-100), 60, 0) for _ in range(10)]
+    game_world.add_objects(balls, 1)
+
 
 def update():
     game_world.update()
-
+    for ball in balls:
+        # 각각의 볼이 소년과 만나는지 체크
+        if game_world.collide(boy, ball):
+            print('COLLISION boy:ball')
 
 def draw():
     clear_canvas()
