@@ -180,6 +180,7 @@ class Boy:
             game_world.add_collision_pair('grass:ball', None, ball)
             #딜레이 큐를 만들어서 일정 시간 지나면 검사하게
             game_world.add_collision_pair('boy:ball', None, ball)
+            game_world.add_collision_pair('ball:zombie', ball, None)
 
 
     def get_bb(self):

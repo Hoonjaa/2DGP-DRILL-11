@@ -43,6 +43,10 @@ def init():
     zombies = [Zombie() for _ in range(4)]
     game_world.add_objects(zombies, 1)
 
+    # 공과 좀비 사이에 대한 충돌 검사가 필요하다는 정보를 추가
+    for zombie in zombies:
+        game_world.add_collision_pair('ball:zombie', None, zombie)
+
     # 소년과 좀비 사이에 대한 충돌 검사가 필요하다는 정보를 추가
     game_world.add_collision_pair('boy:zombie', boy, None)
     for zombie in zombies:

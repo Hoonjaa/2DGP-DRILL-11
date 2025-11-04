@@ -39,3 +39,5 @@ class Ball:
         elif group == 'grass:ball':
             self.stopped = True
             self.y = 50 + 10
+        elif group == 'ball:zombie':
+            print('COLLISION ball:zombie')
