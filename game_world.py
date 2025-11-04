@@ -74,3 +74,5 @@ def handle_collisions():
                 if collide(a, b):
                     a.handle_collision(group, b) #객체한테 처리 위임
                     b.handle_collision(group, a)
+                    if group == 'ball:zombie':
+                        break
