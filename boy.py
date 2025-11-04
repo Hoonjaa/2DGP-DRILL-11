@@ -178,7 +178,9 @@ class Boy:
             ball = Ball(self.x+self.face_dir*40, self.y+100, self.face_dir * 15)
             game_world.add_object(ball, 1)
             game_world.add_collision_pair('grass:ball', None, ball)
+            #딜레이 큐를 만들어서 일정 시간 지나면 검사하게
             game_world.add_collision_pair('boy:ball', None, ball)
+
 
     def get_bb(self):
         # 상태 머신 이용해서 보완할 수 있음
