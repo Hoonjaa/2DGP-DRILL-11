@@ -39,5 +39,9 @@ class Ball:
         elif group == 'grass:ball':
             self.stopped = True
             self.y = 50 + 10
+            for ball in game_world.collision_pairs['ball:zombie'][0]:
+                if ball == self:
+                    game_world.collision_pairs['ball:zombie'][0].remove(ball)
+                    break
         elif group == 'ball:zombie':
             print('COLLISION ball:zombie')
