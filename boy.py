@@ -177,7 +177,13 @@ class Boy:
             self.ball_count -= 1
             ball = Ball(self.x+self.face_dir*40, self.y+100, self.face_dir * 15)
             game_world.add_object(ball, 1)
+            game_world.add_collision_pair('grass:ball', None, ball)
+            game_world.add_collision_pair('boy:ball', None, ball)
 
     def get_bb(self):
         # 상태 머신 이용해서 보완할 수 있음
         return self.x - 20, self.y - 50, self.x + 20, self.y + 40
+
+    def handle_collision(self, group, other):
+        if group == 'boy:ball':
+            self.ball_count += 1
