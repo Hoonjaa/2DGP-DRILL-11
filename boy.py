@@ -179,4 +179,5 @@ class Boy:
             game_world.add_object(ball, 1)
 
     def get_bb(self):
+        # 상태 머신 이용해서 보완할 수 있음
         return self.x - 20, self.y - 50, self.x + 20, self.y + 40

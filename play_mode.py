@@ -37,10 +37,13 @@ def init():
 
 def update():
     game_world.update()
-    for ball in balls:
+    for ball in balls.copy():
         # 각각의 볼이 소년과 만나는지 체크
         if game_world.collide(boy, ball):
             print('COLLISION boy:ball')
+            boy.ball_count += 1
+            game_world.remove_object(ball)
+            balls.remove(ball)
 
 def draw():
     clear_canvas()
